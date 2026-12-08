@@ -42,13 +42,13 @@
     }
   </style>
 </head>
-<body class="bg-[#fafbfc] text-slate-800 min-h-screen selection:bg-emerald-500 selection:text-white">
+<body class="bg-[#00FFFF] text-slate-900 min-h-screen selection:bg-emerald-600 selection:text-white">
 
-  <!-- Ambient Light Orbs -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none opacity-40">
-    <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-100 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-blue-100/60 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-teal-100/50 rounded-full blur-3xl"></div>
+  <!-- Subtle Ambient Depth Overlays -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none opacity-25">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-teal-200 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-white rounded-full blur-3xl"></div>
   </div>
 
   <!-- Navigation -->
@@ -91,8 +91,8 @@
           Cloud-Native, Backend &amp; <span class="text-emerald-700">AI Systems</span> Engineer
         </h1>
         
-        <p class="text-lg text-slate-600 leading-relaxed font-normal">
-          Hi, I'm <strong class="text-slate-900 font-semibold">Vimal Sahani</strong> — IT undergrad at <strong class="text-slate-900 font-semibold">IIIT Bhopal</strong>. I design high-throughput backend engines (<strong class="text-slate-800">Go, Django, FastAPI</strong>), cloud-native service meshes (<strong class="text-slate-800">CNCF Meshery, Kubernetes</strong>), and distributed telemetry pipelines. Core contributor to <strong class="text-emerald-800">CNCF Meshery</strong> (5 merged PRs), <strong class="text-emerald-800">CNCF OpenTelemetry</strong>, <strong class="text-emerald-800">Google TensorFlow</strong>, and <strong class="text-emerald-800">Django</strong>.
+        <p class="text-lg text-slate-800 leading-relaxed font-normal bg-white/80 backdrop-blur-sm p-4 rounded-xl border border-white/60 shadow-sm">
+          Hi, I'm <strong class="text-slate-900 font-semibold">Vimal Sahani</strong> — IT undergrad at <strong class="text-slate-900 font-semibold">IIIT Bhopal</strong>. I design high-throughput backend engines (<strong class="text-slate-900">Go, Django, FastAPI</strong>), cloud-native service meshes (<strong class="text-slate-900">CNCF Meshery, Kubernetes</strong>), and distributed telemetry pipelines. Core contributor to <strong class="text-emerald-800">CNCF Meshery</strong> (8 merged PRs), <strong class="text-emerald-800">CNCF OpenTelemetry</strong> (3 PRs), <strong class="text-emerald-800">Google TensorFlow</strong>, <strong class="text-emerald-800">Keras</strong>, <strong class="text-emerald-800">Django</strong>, and <strong class="text-emerald-800">Celery</strong>.
         </p>
 
         <!-- CTAs -->
@@ -126,7 +126,7 @@
 
         <div class="border-t border-slate-100 pt-4 grid grid-cols-2 gap-3 text-center">
           <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
-            <p class="text-2xl font-extrabold text-emerald-700 font-mono">19+</p>
+            <p class="text-2xl font-extrabold text-emerald-700 font-mono">34+</p>
             <p class="text-[11px] font-medium text-slate-500">Merged PRs</p>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
@@ -347,9 +347,9 @@
         <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-amber-600"></i> Tap any card for merged code diff breakdown
       </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-        <i data-lucide="git-pull-request" class="text-emerald-700"></i> Open Source Contributions (25+ Merged PRs)
+        <i data-lucide="git-pull-request" class="text-emerald-700"></i> Open Source Contributions (34+ Merged PRs)
       </h2>
-      <p class="text-slate-500 text-sm mt-1">Production patches merged into CNCF Meshery, OpenTelemetry, Google, and Linux foundations.</p>
+      <p class="text-slate-700 text-sm mt-1 font-medium">Production patches merged into CNCF Meshery, OpenTelemetry, Google TensorFlow, Keras, Django, Celery, and Microsoft PyRIT.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -360,15 +360,15 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">CNCF Meshery (Go)</span>
-            <span class="text-xs text-emerald-700 font-mono font-bold">5 PRs Merged ✓</span>
+            <span class="text-xs text-emerald-700 font-mono font-bold">8 PRs Merged ✓</span>
           </div>
-          <h3 class="font-bold text-slate-900 text-base">meshery/meshery &amp; meshkit</h3>
+          <h3 class="font-bold text-slate-900 text-base">meshery/meshery &amp; schemas</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Engineered concurrent <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-800 font-mono text-[11px]">ExportModel</code> temp dir isolation (#22609), nil patternData guards (#22898), OpenAPI profile remediation (#22240), and Kubernetes connection deduplication (#13761).
+            Engineered concurrent <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-800 font-mono text-[11px]">ExportModel</code> temp dir isolation (#22742), alias annotation preservation (#23177), nil patternData guards (#22946), ServiceMeshFilter panic fix (#22419), and schema definitions (schemas#1323).
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-          <span class="text-emerald-700 font-semibold flex items-center gap-1">PRs #22898, #22609, #22240... <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+          <span class="text-emerald-700 font-semibold flex items-center gap-1">PRs #23177, #22946, #22742... <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
           <span class="text-slate-500 font-mono">Cloud Native</span>
         </div>
       </div>
@@ -386,7 +386,7 @@
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-          <span class="text-emerald-700 font-semibold flex items-center gap-1">PRs #853, #869, #1086 <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+          <span class="text-emerald-700 font-semibold flex items-center gap-1">PRs #1020, #869, #853 <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
           <span class="text-slate-500 font-mono">Observability</span>
         </div>
       </div>
@@ -1312,26 +1312,32 @@
 
     function fallbackAIAnswer(elemId, q) {
       const qLower = q.toLowerCase();
-      let ans = "Vimal Sahani is a Cloud-Native, Backend & AI Systems Engineer at IIIT Bhopal with 25+ merged PRs across CNCF Meshery, OpenTelemetry, Google TensorFlow, Django, and Celery.";
-      
-      if (qLower.includes("meshery") || qLower.includes("layer5") || qLower.includes("kubernetes") || qLower.includes("cncf")) {
-        ans = "Vimal is an active CNCF contributor with 5+ merged PRs in Meshery Server & MeshKit in Go, focusing on concurrent Kubernetes design imports, connection deduplication, and schema validation. He actively collaborates with the Layer5 community and maintainers.";
+      let ans = "";
+
+      if (qLower.includes("hire") || qLower.includes("founder") || qLower.includes("stand out") || qLower.includes("why vimal") || qLower.includes("strength")) {
+        ans = "Founders hire Vimal because he ships production-grade code in high-bar codebases: 34+ merged PRs across CNCF Meshery (8 PRs in Go), CNCF OpenTelemetry (3 PRs), Google TensorFlow, Keras, Django, Celery, and Microsoft PyRIT. He built RetryLab (polyglot chaos toolkit, 340+ tests) in a 30-day sprint and thinks in reliability, observability, and zero-downtime systems.";
+      } else if (qLower.includes("meshery") || qLower.includes("layer5") || qLower.includes("kubernetes") || qLower.includes("cncf")) {
+        ans = "Vimal is an active CNCF contributor with 8 merged PRs in Meshery Server & Schemas (Go): concurrent ExportModel temp-dir isolation (#22742), alias annotation preservation (#23177), nil patternData guards (#22946), ServiceMeshFilter panic fix (#22419), and explicit array schemas (schemas#1323).";
       } else if (qLower.includes("opentelemetry") || qLower.includes("telemetry") || qLower.includes("otel")) {
-        ans = "In CNCF OpenTelemetry, Vimal contributed PRs #853, #869, and #1086 to opentelemetry-python-contrib, stabilizing GenAI instrumentation singletons and implementing multimodal payload tracing standards.";
-      }
-      
-      if (qLower.includes("retrylab") || qLower.includes("chaos") || qLower.includes("reliability")) {
-        ans = "RetryLab is Vimal's flagship polyglot API reliability and chaos engineering toolkit (v1.0.0 GA, 30-day sprint) supporting Python, Go, and TypeScript with 340+ tests. Features zero-daemon in-process interceptors, SHA-256 idempotency auditing, interactive Chaos Studio, and multi-region latency modeling.";
+        ans = "In CNCF OpenTelemetry (opentelemetry-python-genai), Vimal merged 3 PRs (#1020, #869, #853) — preserving instrumentor singleton state across OpenAI, LlamaIndex, and Google GenAI on re-instantiation.";
+      } else if (qLower.includes("retrylab") || qLower.includes("chaos") || qLower.includes("reliability")) {
+        ans = "RetryLab is Vimal's flagship polyglot API resilience & chaos engineering toolkit (Python, Go, TypeScript) built in a 30-day sprint with 340+ tests. It injects HTTP 429/503/jitter faults in-process without Docker/Envoy sidecars, with SHA-256 idempotency auditing and an interactive Chaos Studio.";
       } else if (qLower.includes("django")) {
-        ans = "Vimal contributed to Django core (PR #21875 - added qualname helper to django.utils.module_loading). He also built 'socialFeed' using Django REST Framework with 20 Architecture Decision Records (ADRs).";
-      } else if (qLower.includes("tensorflow")) {
-        ans = "In Google TensorFlow (PR #127639), Vimal built a float64 regression test harness for tf.math.log_sigmoid second derivative calculations in core Python API test suites.";
+        ans = "Vimal contributed to Django core (PR #21875 — added django.utils.module_loading.qualname helper) and built 'socialFeed' using Django REST Framework backed by 20 Architecture Decision Records (ADRs).";
+      } else if (qLower.includes("tensorflow") || qLower.includes("keras") || qLower.includes("ml") || qLower.includes("ai")) {
+        ans = "In Google TensorFlow (PR #127639), Vimal added a float64 second-derivative regression test harness for tf.math.log_sigmoid. In Keras (PR #23745), he fixed binary_crossentropy result dtype for NumPy/JAX backends. He also contributed to Microsoft PyRIT (#2547) and Hugging Face Transformers (#48489).";
       } else if (qLower.includes("celery")) {
         ans = "Vimal has 3 merged PRs in Celery (#10605, #10606, #10607), fixing database backend stamping metadata, task children propagation, and multi-server URL sanitization.";
-      } else if (qLower.includes("project")) {
-        ans = "Vimal's top 6 systems are: (1) RetryLab Zero-Daemon Polyglot Chaos & Reliability Toolkit, (2) AI Agent Evaluation & Reliability Platform, (3) socialFeed Engine, (4) DevPilot Codebase Intelligence, (5) FluxMesh Distributed Orchestrator, (6) EdgeFlow API Gateway.";
-      } else if (qLower.includes("intern") || qLower.includes("hire") || qLower.includes("contact")) {
-        ans = "Vimal is actively seeking Software Engineering & AI Systems internships ('27). Reach out via vimalsahani2005@gmail.com or the Get in Touch button!";
+      } else if (qLower.includes("pr") || qLower.includes("open source") || qLower.includes("oss") || qLower.includes("contrib")) {
+        ans = "Vimal has 34+ merged PRs across 10+ major open-source repos: CNCF Meshery (8 PRs), CNCF OpenTelemetry (3 PRs), Celery (3 PRs), Google TensorFlow, Keras, Django, Microsoft PyRIT, Hugging Face Transformers, AutoMQ, and Lamatic AgentKit.";
+      } else if (qLower.includes("project") || qLower.includes("built") || qLower.includes("build")) {
+        ans = "Vimal's flagship systems: (1) RetryLab — Zero-Daemon Polyglot Chaos & Reliability Toolkit (340+ tests), (2) AI Agent Evaluation Platform (Docker, Redis, Celery), (3) socialFeed Engine (DRF + 20 ADRs), (4) DevPilot Codebase Intelligence, (5) FluxMesh Distributed Orchestrator, (6) EdgeFlow API Gateway.";
+      } else if (qLower.includes("stack") || qLower.includes("skill") || qLower.includes("tech") || qLower.includes("language")) {
+        ans = "Core Stack: Go, Python, TypeScript | Frameworks: Django, FastAPI, Celery | Cloud & Infra: Kubernetes, Docker, CNCF Meshery, OpenTelemetry, Redis, PostgreSQL | AI/ML: TensorFlow, Keras, PyTorch, LLM Agent Evaluation.";
+      } else if (qLower.includes("intern") || qLower.includes("hire") || qLower.includes("contact") || qLower.includes("email") || qLower.includes("resume")) {
+        ans = "Vimal (IIIT Bhopal, B.Tech IT '27) is open to Software Engineering, Backend, Cloud-Native & AI Systems internships. Reach him at vimalsahani2005@gmail.com, linkedin.com/in/vimal-sahani, or click 'Get in Touch'!";
+      } else {
+        ans = "Great question! Vimal Sahani (IIIT Bhopal '27) is a Backend, Cloud-Native & AI Systems Engineer with 34+ merged PRs across CNCF Meshery, OpenTelemetry, TensorFlow, Keras, Django, and Celery. Ask me about his '34+ merged PRs', 'RetryLab', 'tech stack', or 'why a founder should hire him'!";
       }
 
       const el = document.getElementById(elemId);
