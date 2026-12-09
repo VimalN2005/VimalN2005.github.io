@@ -44,7 +44,7 @@
     }
   </style>
 </head>
-<body class="bg-gradient-to-br from-white via-[#F4F6F8] to-[#E9EEF2] text-slate-900 min-h-screen selection:bg-emerald-600 selection:text-white lg:flex">
+<body class="bg-gradient-to-br from-white via-[#F4F6F8] to-[#E9EEF2] text-slate-900 min-h-screen selection:bg-emerald-600 selection:text-white">
 
   <!-- Creative Faded "VIMAL" Watermark & Soft Fade -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none flex items-center justify-center">
@@ -55,57 +55,24 @@
     <div class="absolute top-1/3 -right-32 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl"></div>
   </div>
 
-  <!-- Persistent Left Sidebar (Desktop) -->
-  <aside class="hidden lg:flex lg:flex-col lg:justify-between lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-[#14171C] border-r border-white/10 p-6 z-40">
-    <div class="space-y-8">
-      <a href="#about" class="block">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#00FFFF] animate-pulse"></span>
-          <span class="font-display text-lg font-extrabold tracking-wider text-white uppercase">VIMAL.SAHANI</span>
-        </div>
-        <p class="font-mono text-[11px] text-slate-400 mt-1">IIIT Bhopal • Systems &amp; AI</p>
+  <!-- Top Navigation -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#about" class="font-display text-xl font-extrabold tracking-wider text-slate-900 flex items-center gap-2 uppercase">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+        <span>VIMAL<span class="text-emerald-700">.ME</span></span>
       </a>
-
-      <nav id="sidebar-nav" class="space-y-1.5" aria-label="Sections">
-        <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 px-3 mb-2">Sections</p>
-        <a href="#about" data-nav="about" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-[#00FFFF] bg-white/[0.08] border border-[#00FFFF]/30 transition-all">
-          <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Overview
+      <div class="hidden md:flex items-center gap-6 text-xs font-mono uppercase tracking-wider text-slate-600">
+        <a href="#projects" class="hover:text-emerald-700 transition-colors">Projects</a>
+        <a href="#opensource" class="hover:text-emerald-700 transition-colors">34+ Merged PRs</a>
+        <a href="#skills" class="hover:text-emerald-700 transition-colors">Skills</a>
+        <button onclick="openAboutModal()" class="hover:text-emerald-700 transition-colors uppercase">Journey</button>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="openContactModal()" class="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-mono font-bold rounded-lg transition-all">Contact</button>
+        <a href="https://github.com/VimalN2005" target="_blank" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-mono font-semibold rounded-lg transition-all flex items-center gap-1.5">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
         </a>
-        <a href="#projects" data-nav="projects" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent transition-all">
-          <i data-lucide="layers" class="w-3.5 h-3.5"></i> Projects
-        </a>
-        <a href="#opensource" data-nav="opensource" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent transition-all">
-          <i data-lucide="git-pull-request" class="w-3.5 h-3.5"></i> 34+ Merged PRs
-        </a>
-        <a href="#skills" data-nav="skills" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent transition-all">
-          <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Tech Stack
-        </a>
-        <button onclick="openAboutModal()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-white hover:bg-white/[0.04] transition-colors text-left">
-          <i data-lucide="user" class="w-3.5 h-3.5"></i> Journey
-        </button>
-      </nav>
-    </div>
-
-    <div class="pt-4 border-t border-white/10 space-y-2.5">
-      <button onclick="openContactModal()" class="w-full py-2.5 px-4 rounded-lg bg-[#00FFFF] hover:bg-cyan-300 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm">
-        <i data-lucide="mail" class="w-3.5 h-3.5"></i> Contact
-      </button>
-    </div>
-  </aside>
-
-  <!-- Main Content Wrapper -->
-  <div class="flex-1 lg:pl-64">
-
-  <!-- Mobile Top Navigation -->
-  <nav class="lg:hidden sticky top-0 z-40 bg-[#14171C]/95 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between">
-      <a href="#about" class="font-display text-lg font-extrabold tracking-wider text-white flex items-center gap-2 uppercase">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#00FFFF] animate-pulse"></span>
-        <span>VIMAL.SAHANI</span>
-      </a>
-      <div class="flex items-center gap-2">
-        <button onclick="openContactModal()" class="px-3 py-1.5 bg-[#00FFFF] text-slate-950 text-xs font-mono font-bold rounded-lg">Contact</button>
-        <a href="https://github.com/VimalN2005" target="_blank" class="px-3 py-1.5 bg-white/10 text-white text-xs font-mono rounded-lg border border-white/15">GitHub</a>
       </div>
     </div>
   </nav>
@@ -1295,33 +1262,38 @@
     updateISTClock();
     setInterval(updateISTClock, 1000);
 
-    // SIDEBAR SCROLL-SPY (Moves active highlight as you scroll)
-    const spySections = ["about", "projects", "opensource", "skills"];
-    const sidebarLinks = document.querySelectorAll(".sidebar-link");
-
-    function updateActiveSidebar() {
-      let current = "about";
-      const scrollY = window.scrollY + 180;
-      for (const id of spySections) {
-        const sec = document.getElementById(id);
-        if (sec && sec.offsetTop <= scrollY) {
-          current = id;
-        }
+    // FLOATING BOTTOM BAR ON SCROLL
+    const floatingBar = document.getElementById("floating-bottom-bar");
+    function handleFloatingBar() {
+      if (!floatingBar) return;
+      if (window.scrollY > 250) {
+        floatingBar.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+        floatingBar.classList.add("translate-y-0", "opacity-100");
+      } else {
+        floatingBar.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+        floatingBar.classList.remove("translate-y-0", "opacity-100");
       }
-      sidebarLinks.forEach(link => {
-        const isActive = link.getAttribute("data-nav") === current;
-        if (isActive) {
-          link.classList.add("text-[#00FFFF]", "bg-white/[0.08]", "border-[#00FFFF]/30");
-          link.classList.remove("text-slate-400", "border-transparent");
-        } else {
-          link.classList.remove("text-[#00FFFF]", "bg-white/[0.08]", "border-[#00FFFF]/30");
-          link.classList.add("text-slate-400", "border-transparent");
-        }
-      });
     }
-    window.addEventListener("scroll", updateActiveSidebar, { passive: true });
-    updateActiveSidebar();
+    window.addEventListener("scroll", handleFloatingBar, { passive: true });
+    handleFloatingBar();
   </script>
+
+  <!-- Rectangular Floating Bottom Bar (Appears on Scroll) -->
+  <div id="floating-bottom-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-xl px-4 py-2.5 shadow-2xl flex items-center gap-2 sm:gap-3">
+      <a href="https://www.linkedin.com/in/vimal-sahani" target="_blank" class="px-3 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-mono font-semibold flex items-center gap-1.5 transition-colors">
+        <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+      </a>
+      <a href="https://github.com/VimalN2005" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-mono font-semibold border border-slate-600 flex items-center gap-1.5 transition-colors">
+        <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+      </a>
+      <a href="mailto:vimalsahani2005@gmail.com" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono font-semibold border border-slate-600 flex items-center gap-1.5 transition-colors">
+        <i data-lucide="at-sign" class="w-3.5 h-3.5 text-emerald-400"></i> Mail
+      </a>
+      <button onclick="openContactModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold flex items-center gap-1.5 transition-colors">
+        <i data-lucide="mail" class="w-3.5 h-3.5"></i> Contact
+      </button>
+    </div>
   </div>
 </body>
 </html>
