@@ -87,11 +87,8 @@
     </div>
 
     <div class="pt-4 border-t border-white/10 space-y-2.5">
-      <button onclick="openContactModal()" class="w-full py-2.5 px-4 rounded-lg border border-white/20 hover:border-[#00FFFF] text-white font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+      <button onclick="openContactModal()" class="w-full py-2.5 px-4 rounded-lg bg-[#00FFFF] hover:bg-cyan-300 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm">
         <i data-lucide="mail" class="w-3.5 h-3.5"></i> Contact
-      </button>
-      <button onclick="toggleAIChat()" class="w-full py-2.5 px-4 rounded-lg bg-[#00FFFF] hover:bg-cyan-300 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ask AI
       </button>
     </div>
   </aside>
@@ -107,7 +104,7 @@
         <span>VIMAL.SAHANI</span>
       </a>
       <div class="flex items-center gap-2">
-        <button onclick="toggleAIChat()" class="px-3 py-1.5 bg-[#00FFFF] text-slate-950 text-xs font-mono font-bold rounded-lg">Ask AI</button>
+        <button onclick="openContactModal()" class="px-3 py-1.5 bg-[#00FFFF] text-slate-950 text-xs font-mono font-bold rounded-lg">Contact</button>
         <a href="https://github.com/VimalN2005" target="_blank" class="px-3 py-1.5 bg-white/10 text-white text-xs font-mono rounded-lg border border-white/15">GitHub</a>
       </div>
     </div>
@@ -648,12 +645,7 @@
     </div>
   </footer>
 
-  <!-- ==================== FLOATING AI COPILOT BUTTON ==================== -->
-  <div class="fixed bottom-6 right-6 z-40">
-    <button onclick="toggleAIChat()" class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-full shadow-lg flex items-center gap-2 transition-all hover:scale-105 border border-emerald-600">
-      <i data-lucide="sparkles" class="w-4 h-4"></i> Ask AI about Vimal
-    </button>
-  </div>
+
 
   <!-- ==================== MODAL: PROJECT DETAIL ==================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
@@ -811,40 +803,7 @@
     </div>
   </div>
 
-  <!-- ==================== DRAWER: AI COPILOT ==================== -->
-  <div id="ai-chat-drawer" class="fixed bottom-20 right-6 z-50 hidden w-96 max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
-    <div class="p-4 bg-emerald-800 text-white flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-300"></i>
-        <h4 class="font-bold text-sm">Vimal's Portfolio AI Copilot</h4>
-      </div>
-      <button onclick="toggleAIChat()" class="text-emerald-200 hover:text-white">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
 
-    <!-- Chat Messages -->
-    <div id="ai-messages" class="p-4 space-y-3 h-64 overflow-y-auto text-xs bg-slate-50">
-      <div class="bg-white p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed shadow-sm">
-        👋 Hi! I'm Vimal's Portfolio AI Assistant. Ask me about his <strong>Django</strong> experience, <strong>Google TensorFlow</strong> PR, or <strong>AI Agent</strong> platform!
-      </div>
-    </div>
-
-    <!-- Quick Prompts -->
-    <div class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
-      <button onclick="askAIPrompt('Tell me about Django experience')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-[11px] rounded text-slate-700 font-medium">Django Experience</button>
-      <button onclick="askAIPrompt('What was your TensorFlow PR?')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-[11px] rounded text-slate-700 font-medium">TensorFlow PR</button>
-      <button onclick="askAIPrompt('What projects have you built?')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-[11px] rounded text-slate-700 font-medium">All Projects</button>
-    </div>
-
-    <!-- Chat Input -->
-    <form onsubmit="handleAIChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
-      <input type="text" id="ai-input" placeholder="Ask a question..." class="flex-1 px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600" />
-      <button type="submit" class="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-semibold hover:bg-emerald-800">
-        <i data-lucide="send" class="w-3.5 h-3.5"></i>
-      </button>
-    </form>
-  </div>
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
@@ -1305,97 +1264,7 @@
       }
     }
 
-    // AI COPILOT
-    function toggleAIChat() {
-      const drawer = document.getElementById("ai-chat-drawer");
-      drawer.classList.toggle("hidden");
-    }
 
-    function askAIPrompt(text) {
-      document.getElementById("ai-input").value = text;
-      handleAIChatSubmit(new Event("submit"));
-    }
-
-    async function handleAIChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById("ai-input");
-      const q = input.value.trim();
-      if (!q) return;
-
-      const msgs = document.getElementById("ai-messages");
-      
-      msgs.innerHTML += `
-        <div class="bg-emerald-700 text-white p-3 rounded-xl ml-6 leading-relaxed shadow-sm">
-          ${q}
-        </div>
-      `;
-      input.value = "";
-      msgs.scrollTop = msgs.scrollHeight;
-
-      const tempId = "ai-reply-" + Date.now();
-      msgs.innerHTML += `
-        <div id="${tempId}" class="bg-white p-3 rounded-xl border border-slate-200 text-slate-500 italic shadow-sm">
-          Thinking...
-        </div>
-      `;
-      msgs.scrollTop = msgs.scrollHeight;
-
-      try {
-        const res = await fetch(`${BACKEND_URL}/api/ai/chat`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: q })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          document.getElementById(tempId).className = "bg-white p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed shadow-sm";
-          document.getElementById(tempId).innerText = data.answer;
-        } else {
-          fallbackAIAnswer(tempId, q);
-        }
-      } catch (err) {
-        fallbackAIAnswer(tempId, q);
-      }
-      msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    function fallbackAIAnswer(elemId, q) {
-      const qLower = q.toLowerCase();
-      let ans = "";
-
-      if (qLower.includes("hire") || qLower.includes("founder") || qLower.includes("stand out") || qLower.includes("why vimal") || qLower.includes("strength")) {
-        ans = "Founders hire Vimal because he ships production-grade code in high-bar codebases: 34+ merged PRs across CNCF Meshery (8 PRs in Go), CNCF OpenTelemetry (3 PRs), Google TensorFlow, Keras, Django, Celery, and Microsoft PyRIT. He built RetryLab (polyglot chaos toolkit, 340+ tests) in a 30-day sprint and thinks in reliability, observability, and zero-downtime systems.";
-      } else if (qLower.includes("meshery") || qLower.includes("layer5") || qLower.includes("kubernetes") || qLower.includes("cncf")) {
-        ans = "Vimal is an active CNCF contributor with 8 merged PRs in Meshery Server & Schemas (Go): concurrent ExportModel temp-dir isolation (#22742), alias annotation preservation (#23177), nil patternData guards (#22946), ServiceMeshFilter panic fix (#22419), and explicit array schemas (schemas#1323).";
-      } else if (qLower.includes("opentelemetry") || qLower.includes("telemetry") || qLower.includes("otel")) {
-        ans = "In CNCF OpenTelemetry (opentelemetry-python-genai), Vimal merged 3 PRs (#1020, #869, #853) — preserving instrumentor singleton state across OpenAI, LlamaIndex, and Google GenAI on re-instantiation.";
-      } else if (qLower.includes("retrylab") || qLower.includes("chaos") || qLower.includes("reliability")) {
-        ans = "RetryLab is Vimal's flagship polyglot API resilience & chaos engineering toolkit (Python, Go, TypeScript) built in a 30-day sprint with 340+ tests. It injects HTTP 429/503/jitter faults in-process without Docker/Envoy sidecars, with SHA-256 idempotency auditing and an interactive Chaos Studio.";
-      } else if (qLower.includes("django")) {
-        ans = "Vimal contributed to Django core (PR #21875 — added django.utils.module_loading.qualname helper) and built 'socialFeed' using Django REST Framework backed by 20 Architecture Decision Records (ADRs).";
-      } else if (qLower.includes("tensorflow") || qLower.includes("keras") || qLower.includes("ml") || qLower.includes("ai")) {
-        ans = "In Google TensorFlow (PR #127639), Vimal added a float64 second-derivative regression test harness for tf.math.log_sigmoid. In Keras (PR #23745), he fixed binary_crossentropy result dtype for NumPy/JAX backends. He also contributed to Microsoft PyRIT (#2547) and Hugging Face Transformers (#48489).";
-      } else if (qLower.includes("celery")) {
-        ans = "Vimal has 3 merged PRs in Celery (#10605, #10606, #10607), fixing database backend stamping metadata, task children propagation, and multi-server URL sanitization.";
-      } else if (qLower.includes("pr") || qLower.includes("open source") || qLower.includes("oss") || qLower.includes("contrib")) {
-        ans = "Vimal has 34+ merged PRs across 10+ major open-source repos: CNCF Meshery (8 PRs), CNCF OpenTelemetry (3 PRs), Celery (3 PRs), Google TensorFlow, Keras, Django, Microsoft PyRIT, Hugging Face Transformers, AutoMQ, and Lamatic AgentKit.";
-      } else if (qLower.includes("project") || qLower.includes("built") || qLower.includes("build")) {
-        ans = "Vimal's flagship systems: (1) RetryLab — Zero-Daemon Polyglot Chaos & Reliability Toolkit (340+ tests), (2) AI Agent Evaluation Platform (Docker, Redis, Celery), (3) socialFeed Engine (DRF + 20 ADRs), (4) DevPilot Codebase Intelligence, (5) FluxMesh Distributed Orchestrator, (6) EdgeFlow API Gateway.";
-      } else if (qLower.includes("stack") || qLower.includes("skill") || qLower.includes("tech") || qLower.includes("language")) {
-        ans = "Core Stack: Go, Python, TypeScript | Frameworks: Django, FastAPI, Celery | Cloud & Infra: Kubernetes, Docker, CNCF Meshery, OpenTelemetry, Redis, PostgreSQL | AI/ML: TensorFlow, Keras, PyTorch, LLM Agent Evaluation.";
-      } else if (qLower.includes("intern") || qLower.includes("hire") || qLower.includes("contact") || qLower.includes("email") || qLower.includes("resume")) {
-        ans = "Vimal (IIIT Bhopal, B.Tech IT '27) is open to Software Engineering, Backend, Cloud-Native & AI Systems internships. Reach him at vimalsahani2005@gmail.com, linkedin.com/in/vimal-sahani, or click 'Get in Touch'!";
-      } else {
-        ans = "Great question! Vimal Sahani (IIIT Bhopal '27) is a Backend, Cloud-Native & AI Systems Engineer with 34+ merged PRs across CNCF Meshery, OpenTelemetry, TensorFlow, Keras, Django, and Celery. Ask me about his '34+ merged PRs', 'RetryLab', 'tech stack', or 'why a founder should hire him'!";
-      }
-
-      const el = document.getElementById(elemId);
-      if (el) {
-        el.className = "bg-white p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed shadow-sm";
-        el.innerText = ans;
-      }
-    }
 
     // FILTER PROJECTS
     function filterProjects(cat) {
